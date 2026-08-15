@@ -85,8 +85,8 @@ desktopctl wifi disable
 ```
 
 This disconnects active WiFi networking and prevents scans or new WiFi
-connections until WiFi is enabled again. Saved connection profiles are not
-deleted. The command produces no output when it succeeds.
+connections until WiFi is enabled again. Saved connection profiles remain
+stored. The command produces no output when it succeeds.
 
 ## Discovering networks
 
@@ -211,15 +211,15 @@ Disconnect the active WiFi connection:
 desktopctl wifi disconnect
 ```
 
-This disconnects the active WiFi device. It does not disable WiFi and does not
-delete the saved connection profile. The command fails if no active WiFi
-connection exists.
+This disconnects the active WiFi device. It does not disable WiFi or remove
+the saved connection profile. The command fails if no active WiFi connection
+exists.
 
 ## Forgetting a network
 
 ### `desktopctl wifi forget`
 
-Delete a saved WiFi connection profile using its UUID:
+Forget a saved WiFi network using its profile UUID:
 
 ```sh
 desktopctl wifi saved
