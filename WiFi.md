@@ -1,7 +1,8 @@
 # Controlling WiFi
 
-The WiFi commands use NetworkManager to manage wireless networking. The
-NetworkManager command-line tool `nmcli` must be installed on the system.
+The WiFi commands communicate directly with NetworkManager over the system
+D-Bus. NetworkManager must be running and a WiFi-capable device must be
+available; the `nmcli` command-line tool is not required.
 
 Use the built-in help to list the available WiFi commands:
 
@@ -56,7 +57,7 @@ Example output:
   "connected": true,
   "ssid": "Example Network",
   "signal": 82,
-  "security": "WPA2"
+  "authentication": "password"
 }
 ```
 
@@ -110,10 +111,11 @@ List the visible WiFi networks currently known to NetworkManager:
 desktopctl wifi visible
 ```
 
-The table contains the SSID, signal strength, security type, and connection
-state of each network. Networks with an empty SSID are omitted. If the same
-SSID is available through multiple access points, only the connected entry or
-the entry with the strongest signal is shown.
+The table contains the SSID, signal strength, authentication method, and
+connection state of each network. The authentication value is `open`,
+`password`, or `enterprise`. Networks with an empty SSID are omitted. If the
+same SSID is available through multiple access points, only the connected entry
+or the entry with the strongest signal is shown.
 
 This command does not request a new scan. Run the following commands in order
 when you need current results:
@@ -136,7 +138,7 @@ Example output:
   {
     "ssid": "Example Network",
     "signal": 82,
-    "security": "WPA2",
+    "authentication": "password",
     "connected": true
   }
 ]
@@ -190,6 +192,10 @@ desktopctl wifi connect "Example Network"
 If NetworkManager already has the required credentials, they are reused. An
 open network can also be connected without providing a password.
 
+When a saved profile exists, connect without supplying another password. To
+replace its credentials, forget the saved profile first and create a new
+connection.
+
 For a password-protected network without stored credentials, pass the password
 through standard input using `--password-stdin`:
 
@@ -202,6 +208,11 @@ In this example, the `WIFI_PASSWORD` environment variable contains the
 password. Passing it through standard input keeps it out of the `desktopctl`
 command arguments. An empty password is rejected. The command produces no
 output when the connection succeeds.
+
+Creating new WPA/WPA2/WPA3 personal connections and open or OWE connections is
+supported. Creating new enterprise or WEP connections is not supported. Saved
+profiles for networks requiring more complex authentication can still be used
+when NetworkManager already has their complete configuration.
 
 ### `desktopctl wifi disconnect`
 

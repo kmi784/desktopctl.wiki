@@ -10,7 +10,7 @@ specific frontend or desktop configuration.
 ## Documentation
 
 - [WiFi control](WiFi) — available
-- [Bluetooth control](Bluetooth) — planned
+- [Bluetooth control](Bluetooth) — available
 - Audio control — planned
 - Display brightness control — planned
 - Power profile control — planned
@@ -25,6 +25,10 @@ After installation, use the built-in help to see the available commands:
 ```sh
 desktopctl --help
 ```
+
+The backend currently communicates directly with NetworkManager and BlueZ over
+the system D-Bus. Frontends should invoke the stable CLI and use JSON output
+where structured data is required.
 
 ## Development
 
