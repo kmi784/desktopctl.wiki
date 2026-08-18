@@ -4,16 +4,16 @@ A lightweight command-line backend for controlling common Linux desktop
 functionality.
 
 `desktopctl` provides a stable interface between desktop frontends and Linux
-system services such as NetworkManager and BlueZ. It does not depend on a
-specific frontend or desktop configuration.
+system services such as NetworkManager, BlueZ, UPower, and the Power Profiles
+service. It does not depend on a specific frontend or desktop configuration.
 
 ## Documentation
 
 - [WiFi control](WiFi) — available
 - [Bluetooth control](Bluetooth) — available
+- [Power control](Power) — available
 - Audio control — planned
 - Display brightness control — planned
-- Power profile control — planned
 
 ## Getting started
 
@@ -26,9 +26,9 @@ After installation, use the built-in help to see the available commands:
 desktopctl --help
 ```
 
-The backend currently communicates directly with NetworkManager and BlueZ over
-the system D-Bus. Frontends should invoke the stable CLI and use JSON output
-where structured data is required.
+The backend currently communicates directly with NetworkManager, BlueZ,
+UPower, and the Power Profiles service over the system D-Bus. Frontends should
+invoke the stable CLI and use JSON output where structured data is required.
 
 ## Development
 
