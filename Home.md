@@ -14,7 +14,7 @@ desktop configuration.
 - [Bluetooth control](Bluetooth) — available
 - [Power control](Power) — available
 - [Display brightness control](Brightness) — available
-- Audio control — planned
+- [Audio control](Audio) — available
 
 ## Getting started
 
@@ -30,8 +30,9 @@ desktopctl --help
 The backend currently communicates directly with NetworkManager, BlueZ,
 UPower, the Power Profiles service, and systemd-logind over the system D-Bus.
 Display brightness is read from the kernel backlight interface through sysfs.
-Frontends should invoke the stable CLI and use JSON output where structured
-data is required.
+Audio endpoints are managed through PipeWire and WirePlumber using focused
+adapters around `wpctl` and `pw-dump`. Frontends should invoke the stable CLI
+and use JSON output where structured data is required.
 
 ## Development
 
