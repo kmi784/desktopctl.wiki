@@ -1,9 +1,9 @@
 # Controlling audio endpoints
 
 The audio commands discover and select PipeWire playback and capture endpoints
-through WirePlumber. They also change the volume of the current default sink or
-source. PipeWire and WirePlumber must be running, and the `wpctl` and `pw-dump`
-commands must be installed.
+through WirePlumber. They report volume and mute status and change the volume
+of the current default sink or source. PipeWire and WirePlumber must be running,
+and the `wpctl` and `pw-dump` commands must be installed.
 
 An audio sink is a selectable playback endpoint, such as built-in speakers or
 connected headphones. An audio source is a selectable capture endpoint, such
@@ -46,15 +46,16 @@ desktopctl audio change source -5
 
 ### `desktopctl audio status`
 
-Show the current default sink and source:
+Show the current default sink and source together with their volume and mute
+status:
 
 ```sh
 desktopctl audio status
 ```
 
-The human-readable table contains the endpoint type and the same endpoint
-fields provided by the JSON representation. If no default exists for one of
-the endpoint types, its data fields are empty.
+The human-readable table contains the endpoint type, endpoint metadata, volume,
+and mute status provided by the JSON representation. If no default exists for
+one of the endpoint types, its data fields are empty.
 
 Use `--json` for machine-readable output:
 
@@ -72,14 +73,28 @@ Example output:
     "technical_name": "alsa_output.pci-0000_00_1f.3.analog-stereo",
     "default": true,
     "availability": "available",
-    "monitor": false
+    "monitor": false,
+    "volume": 62,
+    "muted": false
   },
-  "source": null
+  "source": {
+    "id": "56",
+    "name": "Built-in Audio Analog Stereo",
+    "technical_name": "alsa_input.pci-0000_00_1f.3.analog-stereo",
+    "default": true,
+    "availability": "available",
+    "monitor": false,
+    "volume": 80,
+    "muted": true
+  }
 }
 ```
 
 Either `sink` or `source` is `null` when no selectable default endpoint of that
-kind is available.
+kind is available. For each available default, `volume` is an integer percentage
+from `0` to `100`, and `muted` is a boolean. These two fields describe the current
+runtime state and are only included by `audio status`; endpoint listings retain
+the endpoint fields described below.
 
 ## Listing sinks
 
@@ -203,6 +218,7 @@ Endpoint discovery and control use:
 wpctl list audio sinks
 wpctl list audio sources
 wpctl inspect ID
+wpctl get-volume DEFAULT_ID
 wpctl set-default ID
 wpctl set-volume DEFAULT_ID DELTA --limit 1.0
 ```
